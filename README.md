@@ -189,4 +189,4 @@ Não execute o arquivo de backup sobre a base original. Confira o [runbook](docs
 
 A execução local foi nativa; Docker Compose e GitHub Actions estão configurados, mas não foram executados remotamente nesta entrega. O benchmark é ilustrativo, sem garantia de desempenho de produção, e o backup é lógico, não PITR. Não há auditoria completa de dependências, TLS de produção, cancelamento de estoque, pagamentos reais ou processamento de dados pessoais.
 
-O código é original, elaborado para o laboratório sem copiar os repositórios consultados. A licença [MIT](LICENSE) aplica-se apenas ao código do projeto; o certificado e marcas de terceiros não são abrangidos. Recomenda-se ao titular revisar o certificado e a licença antes de publicação.
+O código é original, elaborado para o laboratório sem copiar os repositórios consultados. A licença [MIT](LICENSE) aplica-se apenas ao código do projeto.
