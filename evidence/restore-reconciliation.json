@@ -1,0 +1,1137 @@
+{
+  "original": {
+    "tables": {
+      "customers": {
+        "count": 3,
+        "sha256": "0d9f05fb0f628d13cf405d3a0a2850c956f1917359086216b00b64f35e30a75f"
+      },
+      "inventory": {
+        "count": 5,
+        "sha256": "ac2dddb726dcd3818427f00cceae9c645703db72fb16d2416c5164fed4dc6081"
+      },
+      "ops_events": {
+        "count": 50000,
+        "sha256": "3dca7ca6ed4020c7c867ab97d2938aedac661980cd750dd1735eba68a410b76e"
+      },
+      "order_items": {
+        "count": 7,
+        "sha256": "7e33c016f2cf83038f92fb6d8db24abca49a5fdc6d4a3bbce1962b4383d08a87"
+      },
+      "payments": {
+        "count": 6,
+        "sha256": "3ab700c9b4aceba045ad284ba8a738af1de67271913a2ba08678d5e8073a6573"
+      },
+      "products": {
+        "count": 5,
+        "sha256": "213afe9b9cd3d841a688233b660b716bc66db73057e169a002f248424736f76d"
+      },
+      "sales_orders": {
+        "count": 7,
+        "sha256": "7452acb4ff6010e2156095736e417d4e88ea84cdcd940dc5f87eb617c6ca6add"
+      },
+      "service_catalog": {
+        "count": 3,
+        "sha256": "153fcac7d8ffc580101bcf2d03efd35a8482f842b5902678215b00b2e940f4a9"
+      },
+      "service_teams": {
+        "count": 2,
+        "sha256": "b8d886642085010d25a4df83cdc66927f55dd2428e503acc1b222f52ac896217"
+      },
+      "shipments": {
+        "count": 4,
+        "sha256": "a623d5fd1bdc668c907bd8fa7d1541bfa57ac4e30a5266fb914551f2d32999a4"
+      },
+      "stock_audit": {
+        "count": 11,
+        "sha256": "9c0786c7c42411ad6a409336631fbef1153b94c9816e85b13cbb522ef5ada0f0"
+      },
+      "suppliers": {
+        "count": 2,
+        "sha256": "58f263f1ab0dccfd25c40cea38efe8228ff989769824b30fe0931c0cf342e388"
+      },
+      "vehicles": {
+        "count": 3,
+        "sha256": "8cea68e29694fa5cd403157633b782832856cfec61ba3b87d82c83b1a413b48a"
+      },
+      "work_order_lines": {
+        "count": 4,
+        "sha256": "cb1db13a80a97b1340ebad8d41739221a48097a20c8c2aff23a6e6765c07b06d"
+      },
+      "work_orders": {
+        "count": 3,
+        "sha256": "a5774e0721fcfceb0662e2a7201d2ee271974c0b6a5405ac0aabf4ebef756c09"
+      }
+    },
+    "objects": {
+      "views": [
+        [
+          "v_ops_summary"
+        ],
+        [
+          "v_order_finance"
+        ],
+        [
+          "v_work_order_cost"
+        ]
+      ],
+      "procedures": [
+        [
+          "sp_count_entity"
+        ],
+        [
+          "sp_place_order"
+        ]
+      ],
+      "triggers": [
+        [
+          "tr_inventory_audit"
+        ]
+      ],
+      "indexes": [
+        [
+          "customers",
+          "customer_code",
+          1,
+          "customer_code"
+        ],
+        [
+          "customers",
+          "PRIMARY",
+          1,
+          "customer_id"
+        ],
+        [
+          "inventory",
+          "PRIMARY",
+          1,
+          "product_id"
+        ],
+        [
+          "ops_events",
+          "idx_event_type_time",
+          1,
+          "event_type"
+        ],
+        [
+          "ops_events",
+          "idx_event_type_time",
+          2,
+          "occurred_at"
+        ],
+        [
+          "ops_events",
+          "order_id",
+          1,
+          "order_id"
+        ],
+        [
+          "ops_events",
+          "PRIMARY",
+          1,
+          "event_id"
+        ],
+        [
+          "order_items",
+          "PRIMARY",
+          1,
+          "order_id"
+        ],
+        [
+          "order_items",
+          "PRIMARY",
+          2,
+          "product_id"
+        ],
+        [
+          "order_items",
+          "product_id",
+          1,
+          "product_id"
+        ],
+        [
+          "payments",
+          "order_id",
+          1,
+          "order_id"
+        ],
+        [
+          "payments",
+          "PRIMARY",
+          1,
+          "payment_id"
+        ],
+        [
+          "products",
+          "PRIMARY",
+          1,
+          "product_id"
+        ],
+        [
+          "products",
+          "sku",
+          1,
+          "sku"
+        ],
+        [
+          "products",
+          "supplier_id",
+          1,
+          "supplier_id"
+        ],
+        [
+          "sales_orders",
+          "customer_id",
+          1,
+          "customer_id"
+        ],
+        [
+          "sales_orders",
+          "PRIMARY",
+          1,
+          "order_id"
+        ],
+        [
+          "sales_orders",
+          "request_key",
+          1,
+          "request_key"
+        ],
+        [
+          "service_catalog",
+          "PRIMARY",
+          1,
+          "service_id"
+        ],
+        [
+          "service_catalog",
+          "title",
+          1,
+          "title"
+        ],
+        [
+          "service_teams",
+          "name",
+          1,
+          "name"
+        ],
+        [
+          "service_teams",
+          "PRIMARY",
+          1,
+          "team_id"
+        ],
+        [
+          "shipments",
+          "order_id",
+          1,
+          "order_id"
+        ],
+        [
+          "shipments",
+          "PRIMARY",
+          1,
+          "shipment_id"
+        ],
+        [
+          "shipments",
+          "tracking_code",
+          1,
+          "tracking_code"
+        ],
+        [
+          "stock_audit",
+          "PRIMARY",
+          1,
+          "audit_id"
+        ],
+        [
+          "stock_audit",
+          "product_id",
+          1,
+          "product_id"
+        ],
+        [
+          "suppliers",
+          "name",
+          1,
+          "name"
+        ],
+        [
+          "suppliers",
+          "PRIMARY",
+          1,
+          "supplier_id"
+        ],
+        [
+          "vehicles",
+          "customer_id",
+          1,
+          "customer_id"
+        ],
+        [
+          "vehicles",
+          "PRIMARY",
+          1,
+          "vehicle_id"
+        ],
+        [
+          "vehicles",
+          "vehicle_code",
+          1,
+          "vehicle_code"
+        ],
+        [
+          "work_order_lines",
+          "PRIMARY",
+          1,
+          "work_order_id"
+        ],
+        [
+          "work_order_lines",
+          "PRIMARY",
+          2,
+          "service_id"
+        ],
+        [
+          "work_order_lines",
+          "service_id",
+          1,
+          "service_id"
+        ],
+        [
+          "work_orders",
+          "PRIMARY",
+          1,
+          "work_order_id"
+        ],
+        [
+          "work_orders",
+          "team_id",
+          1,
+          "team_id"
+        ],
+        [
+          "work_orders",
+          "vehicle_id",
+          1,
+          "vehicle_id"
+        ]
+      ],
+      "constraints": [
+        [
+          "customers",
+          "customer_code",
+          "UNIQUE"
+        ],
+        [
+          "customers",
+          "customers_chk_1",
+          "CHECK"
+        ],
+        [
+          "customers",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "inventory",
+          "inventory_chk_1",
+          "CHECK"
+        ],
+        [
+          "inventory",
+          "inventory_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "inventory",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "ops_events",
+          "ops_events_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "ops_events",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "order_items",
+          "order_items_chk_1",
+          "CHECK"
+        ],
+        [
+          "order_items",
+          "order_items_chk_2",
+          "CHECK"
+        ],
+        [
+          "order_items",
+          "order_items_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "order_items",
+          "order_items_ibfk_2",
+          "FOREIGN KEY"
+        ],
+        [
+          "order_items",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "payments",
+          "payments_chk_1",
+          "CHECK"
+        ],
+        [
+          "payments",
+          "payments_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "payments",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "products",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "products",
+          "products_chk_1",
+          "CHECK"
+        ],
+        [
+          "products",
+          "products_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "products",
+          "sku",
+          "UNIQUE"
+        ],
+        [
+          "sales_orders",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "sales_orders",
+          "request_key",
+          "UNIQUE"
+        ],
+        [
+          "sales_orders",
+          "sales_orders_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "service_catalog",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "service_catalog",
+          "service_catalog_chk_1",
+          "CHECK"
+        ],
+        [
+          "service_catalog",
+          "title",
+          "UNIQUE"
+        ],
+        [
+          "service_teams",
+          "name",
+          "UNIQUE"
+        ],
+        [
+          "service_teams",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "shipments",
+          "order_id",
+          "UNIQUE"
+        ],
+        [
+          "shipments",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "shipments",
+          "shipments_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "shipments",
+          "tracking_code",
+          "UNIQUE"
+        ],
+        [
+          "stock_audit",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "stock_audit",
+          "stock_audit_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "suppliers",
+          "name",
+          "UNIQUE"
+        ],
+        [
+          "suppliers",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "vehicles",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "vehicles",
+          "vehicle_code",
+          "UNIQUE"
+        ],
+        [
+          "vehicles",
+          "vehicles_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_order_lines",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_chk_1",
+          "CHECK"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_chk_2",
+          "CHECK"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_ibfk_2",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_orders",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "work_orders",
+          "work_orders_chk_1",
+          "CHECK"
+        ],
+        [
+          "work_orders",
+          "work_orders_chk_2",
+          "CHECK"
+        ],
+        [
+          "work_orders",
+          "work_orders_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_orders",
+          "work_orders_ibfk_2",
+          "FOREIGN KEY"
+        ]
+      ]
+    }
+  },
+  "restored": {
+    "tables": {
+      "customers": {
+        "count": 3,
+        "sha256": "0d9f05fb0f628d13cf405d3a0a2850c956f1917359086216b00b64f35e30a75f"
+      },
+      "inventory": {
+        "count": 5,
+        "sha256": "ac2dddb726dcd3818427f00cceae9c645703db72fb16d2416c5164fed4dc6081"
+      },
+      "ops_events": {
+        "count": 50000,
+        "sha256": "3dca7ca6ed4020c7c867ab97d2938aedac661980cd750dd1735eba68a410b76e"
+      },
+      "order_items": {
+        "count": 7,
+        "sha256": "7e33c016f2cf83038f92fb6d8db24abca49a5fdc6d4a3bbce1962b4383d08a87"
+      },
+      "payments": {
+        "count": 6,
+        "sha256": "3ab700c9b4aceba045ad284ba8a738af1de67271913a2ba08678d5e8073a6573"
+      },
+      "products": {
+        "count": 5,
+        "sha256": "213afe9b9cd3d841a688233b660b716bc66db73057e169a002f248424736f76d"
+      },
+      "sales_orders": {
+        "count": 7,
+        "sha256": "7452acb4ff6010e2156095736e417d4e88ea84cdcd940dc5f87eb617c6ca6add"
+      },
+      "service_catalog": {
+        "count": 3,
+        "sha256": "153fcac7d8ffc580101bcf2d03efd35a8482f842b5902678215b00b2e940f4a9"
+      },
+      "service_teams": {
+        "count": 2,
+        "sha256": "b8d886642085010d25a4df83cdc66927f55dd2428e503acc1b222f52ac896217"
+      },
+      "shipments": {
+        "count": 4,
+        "sha256": "a623d5fd1bdc668c907bd8fa7d1541bfa57ac4e30a5266fb914551f2d32999a4"
+      },
+      "stock_audit": {
+        "count": 11,
+        "sha256": "9c0786c7c42411ad6a409336631fbef1153b94c9816e85b13cbb522ef5ada0f0"
+      },
+      "suppliers": {
+        "count": 2,
+        "sha256": "58f263f1ab0dccfd25c40cea38efe8228ff989769824b30fe0931c0cf342e388"
+      },
+      "vehicles": {
+        "count": 3,
+        "sha256": "8cea68e29694fa5cd403157633b782832856cfec61ba3b87d82c83b1a413b48a"
+      },
+      "work_order_lines": {
+        "count": 4,
+        "sha256": "cb1db13a80a97b1340ebad8d41739221a48097a20c8c2aff23a6e6765c07b06d"
+      },
+      "work_orders": {
+        "count": 3,
+        "sha256": "a5774e0721fcfceb0662e2a7201d2ee271974c0b6a5405ac0aabf4ebef756c09"
+      }
+    },
+    "objects": {
+      "views": [
+        [
+          "v_ops_summary"
+        ],
+        [
+          "v_order_finance"
+        ],
+        [
+          "v_work_order_cost"
+        ]
+      ],
+      "procedures": [
+        [
+          "sp_count_entity"
+        ],
+        [
+          "sp_place_order"
+        ]
+      ],
+      "triggers": [
+        [
+          "tr_inventory_audit"
+        ]
+      ],
+      "indexes": [
+        [
+          "customers",
+          "customer_code",
+          1,
+          "customer_code"
+        ],
+        [
+          "customers",
+          "PRIMARY",
+          1,
+          "customer_id"
+        ],
+        [
+          "inventory",
+          "PRIMARY",
+          1,
+          "product_id"
+        ],
+        [
+          "ops_events",
+          "idx_event_type_time",
+          1,
+          "event_type"
+        ],
+        [
+          "ops_events",
+          "idx_event_type_time",
+          2,
+          "occurred_at"
+        ],
+        [
+          "ops_events",
+          "order_id",
+          1,
+          "order_id"
+        ],
+        [
+          "ops_events",
+          "PRIMARY",
+          1,
+          "event_id"
+        ],
+        [
+          "order_items",
+          "PRIMARY",
+          1,
+          "order_id"
+        ],
+        [
+          "order_items",
+          "PRIMARY",
+          2,
+          "product_id"
+        ],
+        [
+          "order_items",
+          "product_id",
+          1,
+          "product_id"
+        ],
+        [
+          "payments",
+          "order_id",
+          1,
+          "order_id"
+        ],
+        [
+          "payments",
+          "PRIMARY",
+          1,
+          "payment_id"
+        ],
+        [
+          "products",
+          "PRIMARY",
+          1,
+          "product_id"
+        ],
+        [
+          "products",
+          "sku",
+          1,
+          "sku"
+        ],
+        [
+          "products",
+          "supplier_id",
+          1,
+          "supplier_id"
+        ],
+        [
+          "sales_orders",
+          "customer_id",
+          1,
+          "customer_id"
+        ],
+        [
+          "sales_orders",
+          "PRIMARY",
+          1,
+          "order_id"
+        ],
+        [
+          "sales_orders",
+          "request_key",
+          1,
+          "request_key"
+        ],
+        [
+          "service_catalog",
+          "PRIMARY",
+          1,
+          "service_id"
+        ],
+        [
+          "service_catalog",
+          "title",
+          1,
+          "title"
+        ],
+        [
+          "service_teams",
+          "name",
+          1,
+          "name"
+        ],
+        [
+          "service_teams",
+          "PRIMARY",
+          1,
+          "team_id"
+        ],
+        [
+          "shipments",
+          "order_id",
+          1,
+          "order_id"
+        ],
+        [
+          "shipments",
+          "PRIMARY",
+          1,
+          "shipment_id"
+        ],
+        [
+          "shipments",
+          "tracking_code",
+          1,
+          "tracking_code"
+        ],
+        [
+          "stock_audit",
+          "PRIMARY",
+          1,
+          "audit_id"
+        ],
+        [
+          "stock_audit",
+          "product_id",
+          1,
+          "product_id"
+        ],
+        [
+          "suppliers",
+          "name",
+          1,
+          "name"
+        ],
+        [
+          "suppliers",
+          "PRIMARY",
+          1,
+          "supplier_id"
+        ],
+        [
+          "vehicles",
+          "customer_id",
+          1,
+          "customer_id"
+        ],
+        [
+          "vehicles",
+          "PRIMARY",
+          1,
+          "vehicle_id"
+        ],
+        [
+          "vehicles",
+          "vehicle_code",
+          1,
+          "vehicle_code"
+        ],
+        [
+          "work_order_lines",
+          "PRIMARY",
+          1,
+          "work_order_id"
+        ],
+        [
+          "work_order_lines",
+          "PRIMARY",
+          2,
+          "service_id"
+        ],
+        [
+          "work_order_lines",
+          "service_id",
+          1,
+          "service_id"
+        ],
+        [
+          "work_orders",
+          "PRIMARY",
+          1,
+          "work_order_id"
+        ],
+        [
+          "work_orders",
+          "team_id",
+          1,
+          "team_id"
+        ],
+        [
+          "work_orders",
+          "vehicle_id",
+          1,
+          "vehicle_id"
+        ]
+      ],
+      "constraints": [
+        [
+          "customers",
+          "customer_code",
+          "UNIQUE"
+        ],
+        [
+          "customers",
+          "customers_chk_1",
+          "CHECK"
+        ],
+        [
+          "customers",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "inventory",
+          "inventory_chk_1",
+          "CHECK"
+        ],
+        [
+          "inventory",
+          "inventory_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "inventory",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "ops_events",
+          "ops_events_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "ops_events",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "order_items",
+          "order_items_chk_1",
+          "CHECK"
+        ],
+        [
+          "order_items",
+          "order_items_chk_2",
+          "CHECK"
+        ],
+        [
+          "order_items",
+          "order_items_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "order_items",
+          "order_items_ibfk_2",
+          "FOREIGN KEY"
+        ],
+        [
+          "order_items",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "payments",
+          "payments_chk_1",
+          "CHECK"
+        ],
+        [
+          "payments",
+          "payments_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "payments",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "products",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "products",
+          "products_chk_1",
+          "CHECK"
+        ],
+        [
+          "products",
+          "products_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "products",
+          "sku",
+          "UNIQUE"
+        ],
+        [
+          "sales_orders",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "sales_orders",
+          "request_key",
+          "UNIQUE"
+        ],
+        [
+          "sales_orders",
+          "sales_orders_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "service_catalog",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "service_catalog",
+          "service_catalog_chk_1",
+          "CHECK"
+        ],
+        [
+          "service_catalog",
+          "title",
+          "UNIQUE"
+        ],
+        [
+          "service_teams",
+          "name",
+          "UNIQUE"
+        ],
+        [
+          "service_teams",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "shipments",
+          "order_id",
+          "UNIQUE"
+        ],
+        [
+          "shipments",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "shipments",
+          "shipments_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "shipments",
+          "tracking_code",
+          "UNIQUE"
+        ],
+        [
+          "stock_audit",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "stock_audit",
+          "stock_audit_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "suppliers",
+          "name",
+          "UNIQUE"
+        ],
+        [
+          "suppliers",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "vehicles",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "vehicles",
+          "vehicle_code",
+          "UNIQUE"
+        ],
+        [
+          "vehicles",
+          "vehicles_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_order_lines",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_chk_1",
+          "CHECK"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_chk_2",
+          "CHECK"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_order_lines",
+          "work_order_lines_ibfk_2",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_orders",
+          "PRIMARY",
+          "PRIMARY KEY"
+        ],
+        [
+          "work_orders",
+          "work_orders_chk_1",
+          "CHECK"
+        ],
+        [
+          "work_orders",
+          "work_orders_chk_2",
+          "CHECK"
+        ],
+        [
+          "work_orders",
+          "work_orders_ibfk_1",
+          "FOREIGN KEY"
+        ],
+        [
+          "work_orders",
+          "work_orders_ibfk_2",
+          "FOREIGN KEY"
+        ]
+      ]
+    }
+  },
+  "exact": true
+}

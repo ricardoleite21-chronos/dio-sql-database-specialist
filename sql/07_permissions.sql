@@ -1,0 +1,8 @@
+-- Template only: executed by the Python validator with a random temporary user
+-- and controlled account host. Never hardcode application secrets.
+-- CREATE USER 'partsops_reader'@'localhost' IDENTIFIED BY '<strong unique password>';
+-- CREATE ROLE 'partsops_report_role';
+-- GRANT SELECT ON partsops_lab.v_ops_summary TO 'partsops_report_role';
+-- GRANT 'partsops_report_role' TO 'partsops_reader'@'localhost';
+-- SET DEFAULT ROLE 'partsops_report_role' TO 'partsops_reader'@'localhost';
+-- REVOKE 'partsops_report_role' FROM 'partsops_reader'@'localhost';

@@ -1,0 +1,43 @@
+{
+  "event_count": 50000,
+  "result_count": 7,
+  "result_hash": "93065bf22e789ece58e31c1e7b9d5b8e4f91b172d9146e24c28392bd4d72c234",
+  "baseline": {
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "ops_events",
+        "partitions": null,
+        "type": "index",
+        "possible_keys": null,
+        "key": "PRIMARY",
+        "key_len": "8",
+        "ref": null,
+        "rows": 50100,
+        "filtered": 2.22,
+        "Extra": "Using where"
+      }
+    ],
+    "explain_analyze": "-> Filter: ((ops_events.event_type = 'FAILED') and (ops_events.occurred_at >= TIMESTAMP'2025-02-01 00:00:00') and (ops_events.occurred_at < TIMESTAMP'2025-02-02 00:00:00'))  (cost=5066 rows=1113) (actual time=4.01..8.36 rows=7 loops=1)\n    -> Index scan on ops_events using PRIMARY  (cost=5066 rows=50100) (actual time=0.366..5.86 rows=50000 loops=1)\n"
+  },
+  "indexed": {
+    "explain": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "ops_events",
+        "partitions": null,
+        "type": "range",
+        "possible_keys": "idx_event_type_time",
+        "key": "idx_event_type_time",
+        "key_len": "6",
+        "ref": null,
+        "rows": 7,
+        "filtered": 100.0,
+        "Extra": "Using index condition; Using filesort"
+      }
+    ],
+    "explain_analyze": "-> Sort: ops_events.event_id  (cost=3.41 rows=7) (actual time=0.0173..0.0176 rows=7 loops=1)\n    -> Index range scan on ops_events using idx_event_type_time over (event_type = 'FAILED' AND '2025-02-01 00:00:00' <= occurred_at < '2025-02-02 00:00:00'), with index condition: ((ops_events.event_type = 'FAILED') and (ops_events.occurred_at >= TIMESTAMP'2025-02-01 00:00:00') and (ops_events.occurred_at < TIMESTAMP'2025-02-02 00:00:00'))  (cost=3.41 rows=7) (actual time=0.0123..0.0135 rows=7 loops=1)\n"
+  }
+}

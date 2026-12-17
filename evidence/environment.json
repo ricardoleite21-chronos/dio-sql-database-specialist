@@ -1,0 +1,19 @@
+{
+  "python": "3.12.16",
+  "os": "Linux",
+  "mysql": {
+    "version": "8.4.13",
+    "distribution": "MySQL Community Server - GPL",
+    "default_isolation": "REPEATABLE-READ",
+    "engine": "InnoDB"
+  },
+  "runtime": "Oracle MySQL Community native generic binary, local disposable server bound to 127.0.0.1, Unix socket empty; asynchronous native I/O disabled; dependency libaio1 supplied locally",
+  "dependencies": {
+    "PyMySQL": "1.1.2",
+    "pytest": "9.0.2",
+    "cryptography": "51.0.1"
+  },
+  "docker": "not executed locally",
+  "remote_ci": "not executed",
+  "ruff": "0.14.10"
+}
